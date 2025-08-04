@@ -1,10 +1,44 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import { Provider } from "react-redux";
+import { BrowserRouter, Routes, Route } from "react-router";
+import { configureStore } from "@reduxjs/toolkit";
+import { counterSlice } from "./counterSlice.js";
+import Counter from "./Counter.jsx";
+import { todolistSlice } from "./todolistSlice.jsx";
+import ListTodo from "./ListTodo.jsx";
+import AddTodo from "./AddTodo.jsx";
+import UpdateTodo from "./UpdateTodo.jsx";
 
-createRoot(document.getElementById('root')).render(
+const store = configureStore({
+  reducer: {
+    counter: counterSlice.reducer,
+    todolist: todolistSlice.reducer,
+  },
+});
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <Provider store={store}>
+      <BrowserRouter>
+        <Routes>
+          <Route path={"/todolist"} element={<ListTodo />} />
+          <Route path={"/todolist/add"} element={<AddTodo />} />
+          <Route path={"/todolist/:id/edit"} element={<UpdateTodo />} />
+          <Route path={"/"} element={<App />} />
+          <Route
+            path={"/counter"}
+            element={
+              <>
+                <Counter />
+                <Counter />
+              </>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </Provider>
+  </StrictMode>
+);
